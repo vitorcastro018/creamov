@@ -1,0 +1,6 @@
+edge-tts
+kokoro-onnx
+soundfile
+numpy
+Pillow
+yt-dlp[default]

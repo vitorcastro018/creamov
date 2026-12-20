@@ -1,0 +1,25 @@
+# Mídia pesada e temporários fora do git
+inputs/*
+outputs/*
+projects/*/node_modules/
+projects/*/out/
+projects/*/renders/
+logs/
+node_modules/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.psd
+!.gitkeep
+
+# Conteúdo de empresas/clientes fica só na máquina (nada de empresa específica no repositório)
+projects/*
+!projects/.gitkeep
+brand/*
+!brand/_modelo/
+!brand/README.md
+
+# Exceção: biblioteca de efeitos sonoros genérica (pode ir no git)
+!sfx/*.wav
