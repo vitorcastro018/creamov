@@ -62,6 +62,12 @@ Limites: o Claude vê frames, não o vídeo em movimento; o ritmo vem dos cortes
 
 Este repositório atende **várias empresas**; nada de uma empresa específica pode ir para o git. Identidade, logos, roteiros e vídeos de cada empresa ficam **só na máquina**, em `brand/<empresa>/` (identidade.md, logos) e `projects/<video>/`; ambas as pastas são ignoradas pelo git (ver `.gitignore`). Antes de criar um vídeo, descubra de qual empresa é e leia `brand/<empresa>/identidade.md`; se não existir, crie a partir de `brand/_modelo/identidade.md` (peça o logo ao usuário e meça as cores nele) ou sugira `brand-intake`. **Nunca escreva nome, endereço de rede, sistema interno ou conteúdo de uma empresa em arquivo versionado** (CLAUDE.md, README, tools/, docs/, sfx/, brand/_modelo/). Para um "POP em vídeo" (procedimento operacional padrão narrado), siga **`docs/pop-em-video.md`** (estrutura, voz, legenda, SFX, fluxo, armadilhas) usando a identidade da empresa.
 
+## Artes e carrosséis (fontes padrão e layout)
+
+- **Fontes**: a biblioteca padrão está em `fontes/` (leia `fontes/README.md`: 5 combinações título+texto A–E, todas OFL). Em qualquer arte, escolha sozinho a combinação que mais combina com o cliente/assunto (imobiliário/luxo → C, marca calorosa → B, jovem/moderna → A) e use. Só troque por uma fonte específica quando o usuário pedir, e então registre-a em `brand/<empresa>/identidade.md`.
+- **Layout (decisão do usuário)**: sem cabeçalho (nada de contador de lâminas, rótulo no topo ou barrinhas decorativas: dá "cara de IA"); seta de deslizar só na capa; foco no conteúdo, com cara de feito por uma pessoa.
+- Para a **copy** de carrossel/arte, use o bot Copywriter do Orca: `orca orchestration send --to bot:Copywriter --type handoff --subject ... --body-file ...` (a resposta chega no card).
+
 ## Fotos
 
 Não há skill dedicado a foto (lacuna conhecida). Ferramentas: **Pillow** (Python) para recorte, redimensionar, filtros, composição, texto; **ffmpeg** para conversão e operações simples. Não há ImageMagick: o `convert` do Windows é um utilitário de disco, **nunca** o execute. Para remover fundo, upscale ou retoque com IA, avise que precisa instalar algo e proponha (rembg, Real-ESRGAN) antes de baixar.
